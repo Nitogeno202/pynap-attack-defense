@@ -1,0 +1,107 @@
+{
+  "21": {
+    "servicio": "FTP",
+    "metodo_ataque": "Ataques de fuerza bruta contra credenciales, acceso anónimo no autorizado, explotación de vulnerabilidades conocidas como el desbordamiento de búfer en versiones antiguas (ej. ProFTPD), inyección de comandos o transferencia de archivos maliciosos.",
+    "metodo_defensa": "Deshabilitar FTP y usar SFTP/FTPS. Aplicar autenticación fuerte, limitar intentos de conexión, monitorizar logs, aplicar parches de seguridad y configurar listas de control de acceso (ACL)."
+  },
+  "22": {
+    "servicio": "SSH",
+    "metodo_ataque": "Fuerza bruta de credenciales, uso de credenciales por defecto, explotación de vulnerabilidades en versiones obsoletas (ej. CVE-2018-15473 para enumeración de usuarios), ataques de man-in-the-middle si no se valida correctamente la clave del host.",
+    "metodo_defensa": "Usar autenticación basada en claves (deshabilitar contraseñas), cambiar puerto por defecto, implementar fail2ban, mantener el software actualizado, usar claves de host seguras y aplicar firewalls restrictivos."
+  },
+  "23": {
+    "servicio": "Telnet",
+    "metodo_ataque": "Intercepción de tráfico (contraseñas en texto plano), fuerza bruta, acceso no autorizado a dispositivos embebidos o sistemas legacy, ataques de credenciales por defecto.",
+    "metodo_defensa": "Deshabilitar Telnet completamente y reemplazar por SSH. Si es inevitable, aislar en redes separadas, aplicar ACL estrictas y monitorear continuamente."
+  },
+  "25": {
+    "servicio": "SMTP",
+    "metodo_ataque": "Open relay para enviar spam, enumeración de usuarios, ataques de fuerza bruta, inyección de comandos en servidores mal configurados, explotación de vulnerabilidades en software de correo (ej. Sendmail, Exim).",
+    "metodo_defensa": "Configurar relay solo para redes confiables, implementar autenticación SMTP, usar TLS, aplicar parches, monitorizar logs y restringir acceso por IP."
+  },
+  "53": {
+    "servicio": "DNS",
+    "metodo_ataque": "Envenenamiento de caché (DNS spoofing), transferencias de zona no autorizadas, amplificación DDoS, explotación de vulnerabilidades como CVE-2020-1350 (SIGRed) en Windows DNS.",
+    "metodo_defensa": "Restringir transferencias de zona, usar DNSSEC, segmentar servidores recursivos y autoritativos, aplicar parches, configurar limitación de tasa (rate limiting)."
+  },
+  "80": {
+    "servicio": "HTTP",
+    "metodo_ataque": "Explotación de aplicaciones web (inyección SQL, XSS, RCE), ataques a frameworks desactualizados, manipulación de parámetros, fuerza bruta contra paneles de administración, vulnerabilidades en servidores web (Apache, Nginx, IIS).",
+    "metodo_defensa": "Mantener software actualizado, usar WAF, aplicar principios de mínimo privilegio, realizar pruebas de penetración, configurar redirección a HTTPS, implementar protección contra bots."
+  },
+  "135": {
+    "servicio": "RPC (Windows)",
+    "metodo_ataque": "Enumeración de servicios, ataques de movimiento lateral (EternalBlue, SMBRelay), explotación de vulnerabilidades en RPC (CVE-2021-1675, PrintNightmare), acceso remoto sin autenticación en versiones antiguas.",
+    "metodo_defensa": "Bloquear en firewall perimetral, aplicar parches de seguridad, segmentar redes, deshabilitar servicios innecesarios (RPC over SMB), usar la regla 'RestrictRemoteClients'."
+  },
+  "139": {
+    "servicio": "NetBIOS/SMB",
+    "metodo_ataque": "Enumeración de recursos compartidos, ataques de fuerza bruta a SMB, exploit EternalBlue (MS17-010), SMB Relay, captura de hashes NTLM, movimiento lateral.",
+    "metodo_defensa": "Bloquear puertos 139 y 445 en firewall perimetral, deshabilitar SMBv1, aplicar parches de seguridad, usar firmas SMB, configurar políticas de restricción de autenticación NTLM."
+  },
+  "389": {
+    "servicio": "LDAP",
+    "metodo_ataque": "Enumeración de usuarios y grupos, ataques de fuerza bruta, inyección LDAP, acceso no autenticado si está mal configurado, explotación de vulnerabilidades (CVE-2017-14146 en Windows), captura de credenciales.",
+    "metodo_defensa": "Usar LDAPS, restringir consultas anónimas, aplicar ACL, monitorizar logs, usar autenticación fuerte, segmentar servidores de directorio."
+  },
+  "443": {
+    "servicio": "HTTPS",
+    "metodo_ataque": "Explotación de aplicaciones web a través de SSL/TLS (Heartbleed, POODLE), vulnerabilidades en certificados, ataques a frameworks, inyección de código, fuerza bruta a paneles de administración.",
+    "metodo_defensa": "Actualizar librerías SSL/TLS, usar certificados válidos, aplicar HSTS, realizar auditorías de aplicaciones web, implementar WAF, mantener software actualizado."
+  },
+  "445": {
+    "servicio": "SMB",
+    "metodo_ataque": "Ataques como EternalBlue (MS17-010), SMB Relay, fuerza bruta, enumeración de recursos, movimiento lateral, ejecución remota de comandos (PsExec), captura de hashes NTLM.",
+    "metodo_defensa": "Bloquear 445 en firewalls perimetrales, deshabilitar SMBv1, aplicar parches, usar firmas SMB, restringir autenticación NTLM, segmentar redes."
+  },
+  "1433": {
+    "servicio": "MSSQL",
+    "metodo_ataque": "Fuerza bruta de credenciales (usuario 'sa'), explotación de xp_cmdshell para ejecutar comandos, inyección SQL, escalada de privilegios, vulnerabilidades como CVE-2020-0618.",
+    "metodo_defensa": "Cambiar puerto por defecto, usar autenticación fuerte, deshabilitar xp_cmdshell, aplicar parches, limitar acceso por IP, usar firewalls, cifrar conexiones."
+  },
+  "3306": {
+    "servicio": "MySQL",
+    "metodo_ataque": "Fuerza bruta a credenciales, inyección SQL, explotación de vulnerabilidades (CVE-2012-2122 por autenticación), acceso a bases de datos mal configuradas, escalada de privilegios.",
+    "metodo_defensa": "Cambiar puerto por defecto, usar contraseñas fuertes, restringir acceso remoto, aplicar parches, usar SSL/TLS, deshabilitar usuarios anónimos."
+  },
+  "3389": {
+    "servicio": "RDP",
+    "metodo_ataque": "Fuerza bruta (BlueKeep CVE-2019-0708), ataques de credenciales, vulnerabilidades de escritorio remoto, movimiento lateral, explotación de NLA mal configurado.",
+    "metodo_defensa": "Habilitar Network Level Authentication (NLA), aplicar parches, usar VPN para acceso remoto, implementar políticas de bloqueo por intentos fallidos, segmentar equipos críticos."
+  },
+  "5432": {
+    "servicio": "PostgreSQL",
+    "metodo_ataque": "Fuerza bruta a credenciales, inyección SQL, vulnerabilidades en procedimientos almacenados, acceso a datos sensibles, explotación de configuraciones por defecto.",
+    "metodo_defensa": "Cambiar puerto, usar autenticación fuerte, restringir acceso remoto, aplicar parches, usar SSL, deshabilitar usuarios por defecto."
+  },
+  "5900": {
+    "servicio": "VNC",
+    "metodo_ataque": "Fuerza bruta de contraseñas, ataques de sesión si no hay cifrado, acceso no autorizado a escritorio remoto, vulnerabilidades en versiones antiguas.",
+    "metodo_defensa": "Usar VNC sobre SSH o TLS, establecer contraseñas complejas, cambiar puerto por defecto, limitar acceso por IP, aplicar parches."
+  },
+  "5985": {
+    "servicio": "WinRM (HTTP)",
+    "metodo_ataque": "Ataques de movimiento lateral (pass-the-hash, explotación de credenciales), ejecución remota de comandos, acceso a sistemas Windows si la autenticación es débil, vulnerabilidades en versiones antiguas.",
+    "metodo_defensa": "Usar HTTPS (puerto 5986), restringir acceso a redes confiables, aplicar autenticación Kerberos, monitorear eventos de WinRM, usar firewalls."
+  },
+  "6379": {
+    "servicio": "Redis",
+    "metodo_ataque": "Acceso sin autenticación, escritura de archivos SSH para ganar acceso, ejecución remota de comandos (RCE), explotación de vulnerabilidades (CVE-2022-0543), uso para minería de criptomonedas.",
+    "metodo_defensa": "Configurar autenticación con contraseña, restringir acceso por IP, deshabilitar comandos peligrosos (CONFIG, EVAL), ejecutar en entornos aislados (containers)."
+  },
+  "9200": {
+    "servicio": "Elasticsearch",
+    "metodo_ataque": "Acceso sin autenticación, exfiltración de datos, ejecución de consultas maliciosas, vulnerabilidades de RCE (CVE-2015-1427, CVE-2019-7614), ataques de denegación de servicio.",
+    "metodo_defensa": "Habilitar autenticación y TLS, restringir acceso por IP, segmentar en redes internas, aplicar parches, usar firewalls de aplicaciones."
+  },
+  "11211": {
+    "servicio": "Memcached",
+    "metodo_ataque": "Amplificación DDoS, exfiltración de datos, acceso sin autenticación, inyección de datos maliciosos, explotación de vulnerabilidades.",
+    "metodo_defensa": "Configurar autenticación SASL, exponer solo en redes confiables, limitar tamaño de paquetes, aplicar parches, usar firewalls."
+  },
+  "27017": {
+    "servicio": "MongoDB",
+    "metodo_ataque": "Acceso sin autenticación, ransomware de bases de datos, exfiltración de datos, explotación de configuraciones por defecto, ataques de fuerza bruta si hay autenticación débil.",
+    "metodo_defensa": "Habilitar autenticación y roles, restringir acceso por IP, usar TLS, cambiar puerto por defecto, aplicar parches, realizar copias de seguridad."
+  }
+}
